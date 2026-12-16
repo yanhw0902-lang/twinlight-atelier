@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twinlight Atelier — Spot the Difference</title>
+<meta name="description" content="Twinlight Atelier: an original spot-the-difference game with three hand-painted-by-code scenes. Find every change before the light fades.">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span></div>
+      <div>
+        <h1>Twinlight Atelier</h1>
+        <p id="level-sub">Spot the difference</p>
+      </div>
+    </div>
+
+    <nav id="levels" aria-label="Choose a scene"></nav>
+
+    <div class="stats" role="group" aria-label="Game status">
+      <div class="stat stat-remaining">
+        <span class="stat-label">Remaining</span>
+        <span class="stat-value"><span id="remaining">8</span><span class="stat-of" id="remaining-of">/ 8</span></span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="timer">2:30</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Streak</span>
+        <span class="stat-value" id="streak">×0</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="hint-btn" type="button" title="Reveal a hint (H)">Hint <span id="hints-left" class="pill">3</span></button>
+      <button id="pause-btn" type="button" title="Pause (P)">Pause</button>
+      <button id="restart-btn" type="button" title="Restart this scene (R)">Restart</button>
+      <button id="sound-btn" type="button" title="Toggle sound (M)" aria-pressed="true">Sound on</button>
+    </div>
+  </header>
+
+  <div id="progress" aria-hidden="true"><div id="progress-fill"></div></div>
+  <div id="dots" aria-label="Differences found"></div>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag tag-original">Original</span></figcaption>
+      <div class="panel" id="panel-left">
+        <canvas id="canvas-left" width="800" height="600" aria-label="Original picture. Click a difference you spot."></canvas>
+        <div class="markers" id="markers-left"></div>
+      </div>
+    </figure>
+
+    <div id="versus" aria-hidden="true"><span>vs</span></div>
+
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag tag-twin">Twin</span></figcaption>
+      <div class="panel" id="panel-right">
+        <canvas id="canvas-right" width="800" height="600" aria-label="Twin picture with hidden changes. Click a difference you spot."></canvas>
+        <div class="markers" id="markers-right"></div>
+      </div>
+    </figure>
+
+    <div id="crosshair" hidden aria-hidden="true"></div>
+
+    <section id="overlay" hidden>
+      <div class="card">
+        <p class="card-kicker" id="overlay-kicker">Twinlight Atelier</p>
+        <h2 id="overlay-title">Two pictures. One is lying.</h2>
+        <p id="overlay-body"></p>
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <div class="card-actions" id="overlay-actions"></div>
+        <p class="card-foot">Mouse or touch to mark a change · Arrow keys + Enter work too · H hint · P pause · R restart</p>
+      </div>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer id="foot">
+    <span>Every scene is painted live by code — no image files, works offline.</span>
+    <span id="found-list"></span>
+  </footer>
+</div>
+<script type="module" src="./src/game.js"></script>
+</body>
+</html>
